@@ -1,0 +1,17 @@
+dir: local
+	path /var/lib/vz
+	content iso,backup,import,vztmpl
+
+lvmthin: local-lvm
+	thinpool data
+	vgname pve
+	content rootdir,images
+
+dir: hdd-backup
+	path /mnt/backup
+	content backup
+	is_mountpoint 1
+	max-protected-backups 0
+	prune-backups keep-last=3
+	shared 0
+
